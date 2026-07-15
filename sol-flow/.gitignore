@@ -1,0 +1,64 @@
+# Build outputs
+/target/
+/build/
+/out/
+/build/libs/
+
+# Gradle caches and wrapper transient files
+/.gradle/
+/.gradle/
+/gradle-app.setting
+gradle-wrapper.jar
+
+# Compiled classes and jars
+**/*.class
+**/*.jar
+
+# Local libraries (avoid committing binary libs) - adjust if you want to keep libs/sqlite-jdbc.jar
+/libs/*.jar
+
+# Maven build metadata
+/maven-archiver/
+/maven-status/
+/generated-sources/
+
+# IDE / editor files
+/.idea/
+/*.iml
+*.ipr
+*.iws
+/.project
+/.classpath
+/.settings/
+/.vscode/.history/
+# Keep .vscode settings.json if you share workspace settings; remove the line above to keep .vscode
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs, temp files, environment files
+*.log
+logs/
+*.tmp
+*~
+*.swp
+.env
+.env.local
+secrets.properties
+*.keystore
+
+# SQLite / DB files (ignore local DBs created during development)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Test / coverage output
+/coverage/
+/jacoco.exec
+/*.exec
+
+# Misc
+dist/
+release/
