@@ -19,31 +19,40 @@ const useLocalStorage = (key, initialvalue) => {
 };
 
 const useFullScreen = () => {
-  const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(() => Boolean(document.fullscreenElement));
+  const transition = useRef(false);
 
   const toggleFullScreen = useCallback(async () => {
+    if (transition.current) return;
+    transition.current = true;
     try {
-      if (document.fullscreenElement === null) {
+      if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
       } else {
         await document.exitFullscreen();
       }
-    } catch (err) {}
-  });
-
-  document.addEventListener("fullscreenchange", () =>
-    setIsFullScreen(document.fullscreenElement !== null)
-  );
-
-  document.addEventListener("keyup", async (e) => {
-    if (e.code === "F11") {
-      e.preventDefault();
-      toggleFullScreen();
+    } catch (err) {
+      // A rejected or unsupported fullscreen action must not change the UI state.
+    } finally {
+      transition.current = false;
     }
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.code === "F11") e.preventDefault();
-  });
+  }, []);
+
+  useEffect(() => {
+    const sync = () => setIsFullScreen(Boolean(document.fullscreenElement));
+    const onKeyDown = (event) => {
+      if (event.code !== "F11") return;
+      event.preventDefault();
+      if (!event.repeat) void toggleFullScreen();
+    };
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("keydown", onKeyDown);
+    sync();
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [toggleFullScreen]);
 
   return { isFullScreen, toggleFullScreen };
 };
